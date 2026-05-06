@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>千岛湖两日游攻略</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(180deg, #e8f4f8 0%, #ffffff 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 0 auto;
+            background: #fff;
+            min-height: 100vh;
+        }
+
+        .header-banner {
+            position: relative;
+            height: 260px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #1a5f7a 0%, #159895 50%, #57c5b6 100%);
+        }
+
+        .banner-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.15) 0%, transparent 50%);
+        }
+
+        .banner-content {
+            position: relative;
+            z-index: 2;
+            padding: 40px 20px 20px;
+            color: #ffffff;
+        }
+
+        .banner-title {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .banner-subtitle {
+            font-size: 16px;
+            font-weight: 300;
+            opacity: 0.95;
+            margin-bottom: 16px;
+            letter-spacing: 1px;
+            animation: fadeInUp 0.6s ease-out 0.1s both;
+        }
+
+        .banner-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            animation: fadeInUp 0.6s ease-out 0.2s both;
+        }
+
+        .banner-tag {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .wave-decoration {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 40px;
+        }
+
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+        }
+
+        .wave1 {
+            background: radial-gradient(ellipse at 50% 100%, #e8f4f8 70%, transparent 70%);
+            opacity: 0.6;
+        }
+
+        .wave2 {
+            background: radial-gradient(ellipse at 50% 100%, #ffffff 70%, transparent 70%);
+        }
+
+        .content-wrapper {
+            padding: 0 16px 16px;
+            margin-top: -20px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .section {
+            margin-bottom: 24px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+            padding: 0 4px;
+        }
+
+        .section-icon {
+            font-size: 24px;
+            margin-right: 8px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a5f7a;
+            letter-spacing: 1px;
+        }
+
+        .attractions-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .attraction-card {
+            background: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(26, 95, 122, 0.12);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .attraction-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(26, 95, 122, 0.15);
+        }
+
+        .attraction-image-wrapper {
+            position: relative;
+            width: 100%;
+            height: 160px;
+            overflow: hidden;
+        }
+
+        .attraction-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .attraction-rank {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #feca57 100%);
+            color: #ffffff;
+            padding: 4px 10px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 700;
+            box-shadow: 0 2px 6px rgba(255, 107, 107, 0.4);
+        }
+
+        .attraction-info {
+            padding: 14px;
+        }
+
+        .attraction-name {
+            font-size: 17px;
+            font-weight: 700;
+            color: #1a5f7a;
+            margin-bottom: 6px;
+        }
+
+        .attraction-desc {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .attraction-meta {
+            display: flex;
+            gap: 12px;
+        }
+
+        .meta-item {
+            font-size: 12px;
+            color: #159895;
+            font-weight: 500;
+        }
+
+        .transport-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 4px 16px rgba(26, 95, 122, 0.12);
+            margin-bottom: 12px;
+        }
+
+        .transport-header {
+            margin-bottom: 16px;
+        }
+
+        .transport-route {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px;
+            background: linear-gradient(135deg, rgba(26, 95, 122, 0.05) 0%, rgba(87, 197, 182, 0.05) 100%);
+            border-radius: 12px;
+        }
+
+        .route-point {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .point-icon {
+            font-size: 18px;
+        }
+
+        .point-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1a5f7a;
+        }
+
+        .route-line {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+        }
+
+        .line-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #57c5b6;
+        }
+
+        .line-bar {
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(90deg, #57c5b6 0%, #159895 100%);
+            margin: 0 4px;
+        }
+
+        .transport-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .transport-option {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background: #f8fbfc;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .transport-option:hover {
+            background: #f0f7f9;
+        }
+
+        .option-icon-wrapper {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+        }
+
+        .option-icon {
+            font-size: 22px;
+        }
+
+        .option-content {
+            flex: 1;
+        }
+
+        .option-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #1a5f7a;
+            margin-bottom: 4px;
+        }
+
+        .option-details {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 3px;
+        }
+
+        .option-tips {
+            font-size: 11px;
+            color: #159895;
+        }
+
+        .option-badge {
+            background: linear-gradient(135deg, #57c5b6 0%, #159895 100%);
+            color: #ffffff;
+            padding: 4px 10px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .schedule-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 4px 16px rgba(26, 95, 122, 0.12);
+        }
+
+        .schedule-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1a5f7a;
+            margin-bottom: 16px;
+            padding-left: 4px;
+        }
+
+        .schedule-timeline {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .timeline-item {
+            display: flex;
+            position: relative;
+        }
+
+        .timeline-marker {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-right: 12px;
+        }
+
+        .marker-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1a5f7a 0%, #159895 100%);
+            box-shadow: 0 0 0 4px rgba(26, 95, 122, 0.1);
+            flex-shrink: 0;
+        }
+
+        .marker-line {
+            width: 2px;
+            flex: 1;
+            background: linear-gradient(180deg, #57c5b6 0%, rgba(87, 197, 182, 0.2) 100%);
+            margin: 4px 0;
+        }
+
+        .timeline-content {
+            flex: 1;
+            padding-bottom: 16px;
+        }
+
+        .timeline-day {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1a5f7a;
+            margin-bottom: 8px;
+            padding: 4px 10px;
+            background: linear-gradient(135deg, rgba(26, 95, 122, 0.1) 0%, rgba(87, 197, 182, 0.1) 100%);
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        .timeline-activities {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: flex-start;
+            font-size: 13px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .activity-time {
+            color: #159895;
+            font-weight: 600;
+            margin-right: 8px;
+            min-width: 50px;
+        }
+
+        .activity-text {
+            flex: 1;
+        }
+
+        .food-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .food-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 14px;
+            box-shadow: 0 4px 16px rgba(26, 95, 122, 0.12);
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .food-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(26, 95, 122, 0.15);
+        }
+
+        .food-emoji {
+            font-size: 32px;
+            margin-right: 12px;
+        }
+
+        .food-info {
+            flex: 1;
+        }
+
+        .food-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1a5f7a;
+            margin-bottom: 4px;
+        }
+
+        .food-desc {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 6px;
+            line-height: 1.5;
+        }
+
+        .food-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .food-tag {
+            background: rgba(87, 197, 182, 0.15);
+            color: #159895;
+            padding: 3px 8px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .food-price {
+            font-size: 16px;
+            font-weight: 700;
+            color: #ff6b6b;
+            margin-left: 8px;
+        }
+
+        .tips-card {
+            background: linear-gradient(135deg, rgba(255, 204, 92, 0.1) 0%, rgba(255, 107, 107, 0.1) 100%);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 16px;
+            border: 1px solid rgba(255, 204, 92, 0.3);
+        }
+
+        .tips-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .tips-icon {
+            font-size: 20px;
+            margin-right: 6px;
+        }
+
+        .tips-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #e67e22;
+        }
+
+        .tips-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .tip-item {
+            display: flex;
+            align-items: flex-start;
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .tip-bullet {
+            color: #ffcc5c;
+            margin-right: 6px;
+            font-weight: 700;
+        }
+
+        .tip-text {
+            flex: 1;
+        }
+
+        .share-section {
+            text-align: center;
+            padding: 24px 0;
+        }
+
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1a5f7a 0%, #159895 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 25px;
+            padding: 14px 32px;
+            font-size: 16px;
+            font-weight: 700;
+            box-shadow: 0 6px 16px rgba(26, 95, 122, 0.35);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .share-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(26, 95, 122, 0.4);
+        }
+
+        .share-btn:active {
+            transform: scale(0.96);
+        }
+
+        .share-icon {
+            font-size: 18px;
+            margin-right: 6px;
+        }
+
+        .share-text {
+            letter-spacing: 1px;
+        }
+
+        .share-hint {
+            font-size: 12px;
+            color: #999;
+            margin-top: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 24px 16px;
+            background: linear-gradient(180deg, #ffffff 0%, #f8fbfc 100%);
+        }
+
+        .footer-text {
+            display: block;
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 4px;
+        }
+
+        .footer-subtext {
+            display: block;
+            font-size: 11px;
+            color: #bbb;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 375px) {
+            .banner-title {
+                font-size: 28px;
+            }
+            
+            .section-title {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-banner">
+            <div class="banner-bg"></div>
+            <div class="banner-content">
+                <div class="banner-title">千岛湖两日游</div>
+                <div class="banner-subtitle">山水之间，诗意栖居</div>
+                <div class="banner-tags">
+                    <span class="banner-tag">🌿 自然风光</span>
+                    <span class="banner-tag">🚗 自驾推荐</span>
+                    <span class="banner-tag">🍜 美食之旅</span>
+                </div>
+            </div>
+            <div class="wave-decoration">
+                <div class="wave wave1"></div>
+                <div class="wave wave2"></div>
+            </div>
+        </div>
+
+        <div class="content-wrapper">
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-icon">🏝️</div>
+                    <div class="section-title">主要景点</div>
+                </div>
+                
+                <div class="attractions-grid">
+                    <div class="attraction-card">
+                        <div class="attraction-image-wrapper">
+                            <img class="attraction-image" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800" alt="千岛湖中心湖区">
+                            <div class="attraction-rank">TOP 1</div>
+                        </div>
+                        <div class="attraction-info">
+                            <div class="attraction-name">千岛湖中心湖区</div>
+                            <div class="attraction-desc">千岛湖的核心景区，包含梅峰观岛、龙山岛、锁岛等主要景点，可乘船游览，欣赏千岛湖的壮美景色。</div>
+                            <div class="attraction-meta">
+                                <span class="meta-item">⏱️ 4-5小时</span>
+                                <span class="meta-item">💰 门票+船票 150元起</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="attraction-card">
+                        <div class="attraction-image-wrapper">
+                            <img class="attraction-image" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800" alt="梅峰观岛">
+                            <div class="attraction-rank">TOP 2</div>
+                        </div>
+                        <div class="attraction-info">
+                            <div class="attraction-name">梅峰观岛</div>
+                            <div class="attraction-desc">千岛湖最高观景点，登顶可俯瞰300余座岛屿，是观赏千岛湖全景的最佳位置。</div>
+                            <div class="attraction-meta">
+                                <span class="meta-item">⏱️ 1-2小时</span>
+                                <span class="meta-item">💰 包含在中心湖区门票内</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="attraction-card">
+                        <div class="attraction-image-wrapper">
+                            <img class="attraction-image" src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?w=800" alt="千岛湖大桥">
+                            <div class="attraction-rank">TOP 3</div>
+                        </div>
+                        <div class="attraction-info">
+                            <div class="attraction-name">千岛湖大桥</div>
+                            <div class="attraction-desc">横跨千岛湖的标志性建筑，是观赏湖景和拍摄日落的绝佳地点，夜晚灯光璀璨。</div>
+                            <div class="attraction-meta">
+                                <span class="meta-item">⏱️ 30分钟-1小时</span>
+                                <span class="meta-item">💰 免费</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="attraction-card">
+                        <div class="attraction-image-wrapper">
+                            <img class="attraction-image" src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800" alt="森林氧吧">
+                            <div class="attraction-rank">TOP 4</div>
+                        </div>
+                        <div class="attraction-info">
+                            <div class="attraction-name">森林氧吧</div>
+                            <div class="attraction-desc">拥有华东地区最大的原始森林，负氧离子含量极高，是徒步、吸氧、亲近自然的理想去处。</div>
+                            <div class="attraction-meta">
+                                <span class="meta-item">⏱️ 2-3小时</span>
+                                <span class="meta-item">💰 门票 60元</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-icon">🚗</div>
+                    <div class="section-title">出行安排</div>
+                </div>
+                
+                <div class="transport-card">
+                    <div class="transport-header">
+                        <div class="transport-route">
+                            <div class="route-point start">
+                                <span class="point-icon">📍</span>
+                                <span class="point-name">上海</span>
+                            </div>
+                            <div class="route-line">
+                                <div class="line-dot"></div>
+                                <div class="line-bar"></div>
+                                <div class="line-dot"></div>
+                            </div>
+                            <div class="route-point end">
+                                <span class="point-icon">🎯</span>
+                                <span class="point-name">千岛湖</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="transport-options">
+                        <div class="transport-option">
+                            <div class="option-icon-wrapper" style="background: linear-gradient(135deg, #57c5b6 0%, #159895 100%);">
+                                <span class="option-icon">🚗</span>
+                            </div>
+                            <div class="option-content">
+                                <div class="option-title">自驾</div>
+                                <div class="option-details">上海 → 千岛湖 约300公里</div>
+                                <div class="option-tips">沪昆高速 → 杭新景高速，约3.5-4小时</div>
+                            </div>
+                            <div class="option-badge">推荐</div>
+                        </div>
+
+                        <div class="transport-option">
+                            <div class="option-icon-wrapper" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                                <span class="option-icon">🚌</span>
+                            </div>
+                            <div class="option-content">
+                                <div class="option-title">大巴</div>
+                                <div class="option-details">上海南站 → 千岛湖汽车站</div>
+                                <div class="option-tips">每天多班次，约4.5小时，票价120元</div>
+                            </div>
+                            <div class="option-badge">经济</div>
+                        </div>
+
+                        <div class="transport-option">
+                            <div class="option-icon-wrapper" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                                <span class="option-icon">🚄</span>
+                            </div>
+                            <div class="option-content">
+                                <div class="option-title">高铁+大巴</div>
+                                <div class="option-details">上海虹桥 → 杭州东 → 千岛湖</div>
+                                <div class="option-tips">高铁1小时+大巴2小时，灵活便捷</div>
+                            </div>
+                            <div class="option-badge">快捷</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="schedule-card">
+                    <div class="schedule-title">📅 行程安排</div>
+                    <div class="schedule-timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-marker">
+                                <div class="marker-dot"></div>
+                                <div class="marker-line"></div>
+                            </div>
+                            <div class="timeline-content">
+                                <div class="timeline-day">Day 1</div>
+                                <div class="timeline-activities">
+                                    <div class="activity-item">
+                                        <span class="activity-time">07:00</span>
+                                        <span class="activity-text">上海出发，自驾前往千岛湖</span>
+                                    </div>
+                                    <div class="activity-item">
+                                        <span class="activity-time">11:00</span>
+                                        <span class="activity-text">抵达千岛湖，入住酒店，享用午餐</span>
+                                    </div>
+                                    <div class="activity-item">
+                                        <span class="activity-time">13:30</span>
+                                        <span class="activity-text">游览千岛湖中心湖区（梅峰观岛、龙山岛等）</span>
+                                    </div>
+                                    <div class="activity-item">
+                                        <span class="activity-time">18:00</span>
+                                        <span class="activity-text">千岛湖大桥观赏日落</span>
+                                    </div>
+                                    <div class="activity-item">
+                                        <span class="activity-time">19:00</span>
+                                        <span class="activity-text">品尝当地特色晚餐，休息</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-marker">
+                                <div class="marker-dot"></div>
+                            </div>
+                            <div class="timeline-content">
+                                <div class="timeline-day">Day 2</div>
+                                <div class="timeline-activities">
+                                    <div class="activity-item">
+                                        <span class="activity-time">08:00</span>
+                                        <span class="activity-text">酒店早餐，前往森林氧吧</span>
+                                    </div>
+                                    <div class="activity-item">
+                                        <span class="activity-time">09:00</span>
+                                        <span class="activity-text">森林氧吧徒步，呼吸新鲜空气</span>
+                                    </div>
+                                    <div class="activity-item">
+                                        <span class="activity-time">12:00</span>
+                                        <span class="activity-text">返回镇区，享用午餐</span>
+                                    </div>
+                                    <div class="activity-item">
+                                        <span class="activity-time">14:00</span>
+                                        <span class="activity-text">购买特产，自由活动</span>
+                                    </div>
+                                    <div class="activity-item">
+                                        <span class="activity-time">16:00</span>
+                                        <span class="activity-text">启程返回上海</span>
+                                    </div>
+                                    <div class="activity-item">
+                                        <span class="activity-time">20:00</span>
+                                        <span class="activity-text">抵达上海，结束愉快旅程</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-icon">🍜</div>
+                    <div class="section-title">美食推荐</div>
+                </div>
+                
+                <div class="food-grid">
+                    <div class="food-card">
+                        <div class="food-emoji">🐟</div>
+                        <div class="food-info">
+                            <div class="food-name">千岛湖有机鱼头</div>
+                            <div class="food-desc">千岛湖招牌美食，选用野生有机鱼，肉质鲜嫩，汤汁浓郁</div>
+                            <div class="food-tags">
+                                <span class="food-tag">必吃</span>
+                                <span class="food-tag">当地特色</span>
+                            </div>
+                        </div>
+                        <div class="food-price">¥128起</div>
+                    </div>
+
+                    <div class="food-card">
+                        <div class="food-emoji">🦐</div>
+                        <div class="food-info">
+                            <div class="food-name">白虾</div>
+                            <div class="food-desc">千岛湖野生白虾，清甜可口，营养丰富</div>
+                            <div class="food-tags">
+                                <span class="food-tag">新鲜</span>
+                                <span class="food-tag">高蛋白</span>
+                            </div>
+                        </div>
+                        <div class="food-price">¥68起</div>
+                    </div>
+
+                    <div class="food-card">
+                        <div class="food-emoji">🥬</div>
+                        <div class="food-info">
+                            <div class="food-name">野菜</div>
+                            <div class="food-desc">当地时令野菜，清爽健康，品尝山野之味</div>
+                            <div class="food-tags">
+                                <span class="food-tag">健康</span>
+                                <span class="food-tag">时令</span>
+                            </div>
+                        </div>
+                        <div class="food-price">¥28起</div>
+                    </div>
+
+                    <div class="food-card">
+                        <div class="food-emoji">🍲</div>
+                        <div class="food-info">
+                            <div class="food-name">农家土鸡煲</div>
+                            <div class="food-desc">散养土鸡，肉质紧实，滋补养生</div>
+                            <div class="food-tags">
+                                <span class="food-tag">滋补</span>
+                                <span class="food-tag">农家</span>
+                            </div>
+                        </div>
+                        <div class="food-price">¥98起</div>
+                    </div>
+
+                    <div class="food-card">
+                        <div class="food-emoji">🍵</div>
+                        <div class="food-info">
+                            <div class="food-name">千岛玉叶茶</div>
+                            <div class="food-desc">千岛湖特产绿茶，清香回甘，伴手礼首选</div>
+                            <div class="food-tags">
+                                <span class="food-tag">特产</span>
+                                <span class="food-tag">伴手礼</span>
+                            </div>
+                        </div>
+                        <div class="food-price">¥50起</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tips-card">
+                <div class="tips-header">
+                    <span class="tips-icon">💡</span>
+                    <span class="tips-title">旅行小贴士</span>
+                </div>
+                <div class="tips-list">
+                    <div class="tip-item">
+                        <span class="tip-bullet">•</span>
+                        <span class="tip-text">最佳旅游季节：春季（3-5月）和秋季（9-11月），气候宜人</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-bullet">•</span>
+                        <span class="tip-text">建议提前预订酒店和景区门票，旺季价格会有浮动</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-bullet">•</span>
+                        <span class="tip-text">千岛湖水质优良，可直接饮用，建议自带水杯</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-bullet">•</span>
+                        <span class="tip-text">自驾游客注意山路弯道较多，谨慎驾驶</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-bullet">•</span>
+                        <span class="tip-text">景区内消费较高，可自带一些零食和水</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-bullet">•</span>
+                        <span class="tip-text">记得带好防晒用品和驱蚊液</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="share-section">
+                <button class="share-btn" onclick="handleShare()">
+                    <span class="share-icon">📤</span>
+                    <span class="share-text">分享给好友</span>
+                </button>
+                <div class="share-hint">分享到微信群，与朋友一起规划旅行</div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <span class="footer-text">千岛湖两日游攻略 © 2024</span>
+            <span class="footer-subtext">愿你的旅途充满美好回忆 ✨</span>
+        </div>
+    </div>
+
+    <script>
+        function handleShare() {
+            if (navigator.share) {
+                navigator.share({
+                    title: '千岛湖两日游攻略',
+                    text: '山水之间，诗意栖居 - 千岛湖两日游完整攻略',
+                    url: window.location.href
+                }).then(() => {
+                    console.log('分享成功');
+                }).catch((error) => {
+                    console.log('分享失败', error);
+                });
+            } else {
+                alert('分享功能：在微信小程序中，点击此按钮可以分享到微信群或好友！\n\n请在微信开发者工具中打开小程序项目体验完整功能。');
+            }
+        }
+    </script>
+</body>
+</html>

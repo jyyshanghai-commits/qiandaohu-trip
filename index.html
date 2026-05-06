@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>千岛湖两日游攻略</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        :root {
+            --primary: #B8D92E;
+            --primary-dark: #96B820;
+            --accent: #4ECDC4;
+            --accent-dark: #3BB5AD;
+            --sky: #87CEEB;
+            --sky-light: #B8E4F9;
+            --bg: #F8FFF0;
+            --card: #FFFFFF;
+            --text: #1A1A2E;
+            --text-secondary: #555566;
+            --text-muted: #888899;
+            --border: #1A1A2E;
+            --shadow: #1A1A2E;
+            --warning: #FF6B6B;
+            --warning-bg: #FFF0F0;
+            --tag-bg: #F0F7E0;
+            --tag-text: #6B8F20;
+            --radius: 0px;
+            --border-w: 3px;
+            --shadow-offset: 5px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: var(--bg);
+            min-height: 100vh;
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 0 auto;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* ===== HEADER BANNER ===== */
+        .header-banner {
+            position: relative;
+            background: var(--sky);
+            overflow: hidden;
+            padding: 24px 20px 48px;
+            border-bottom: var(--border-w) solid var(--border);
+        }
+
+        .header-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(circle at 15% 20%, rgba(255,255,255,0.5) 0%, transparent 40%),
+                radial-gradient(circle at 85% 60%, rgba(255,255,255,0.4) 0%, transparent 35%);
+        }
+
+        .banner-clouds {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            overflow: hidden;
+        }
+
+        .cloud {
+            position: absolute;
+            background: rgba(255,255,255,0.8);
+            border-radius: 50%;
+        }
+
+        .cloud-1 {
+            width: 120px;
+            height: 40px;
+            top: 15%;
+            right: -10px;
+            animation: floatCloud 20s linear infinite;
+        }
+
+        .cloud-2 {
+            width: 80px;
+            height: 30px;
+            top: 35%;
+            left: 10%;
+            animation: floatCloud 25s linear infinite 5s;
+        }
+
+        .cloud-3 {
+            width: 100px;
+            height: 35px;
+            top: 55%;
+            right: 20%;
+            animation: floatCloud 22s linear infinite 10s;
+        }
+
+        @keyframes floatCloud {
+            0% { transform: translateX(100vw); }
+            100% { transform: translateX(-200px); }
+        }
+
+        .banner-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .banner-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--primary);
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 6px 14px;
+            border: var(--border-w) solid var(--border);
+            box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--shadow);
+            margin-bottom: 16px;
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        .banner-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1.1;
+            margin-bottom: 8px;
+            animation: fadeInUp 0.5s ease-out 0.1s both;
+        }
+
+        .banner-title .highlight {
+            color: var(--primary-dark);
+            position: relative;
+        }
+
+        .banner-subtitle {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            animation: fadeInUp 0.5s ease-out 0.2s both;
+        }
+
+        .banner-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            animation: fadeInUp 0.5s ease-out 0.3s both;
+        }
+
+        .banner-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: var(--card);
+            border: 2px solid var(--border);
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text);
+            box-shadow: 3px 3px 0 var(--shadow);
+        }
+
+        .banner-wave {
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 40px;
+            z-index: 3;
+        }
+
+        .banner-wave svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* ===== CONTENT ===== */
+        .content-wrapper {
+            padding: 24px 16px 32px;
+        }
+
+        /* ===== SECTION ===== */
+        .section {
+            margin-bottom: 32px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .section-icon-box {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border: var(--border-w) solid var(--border);
+            box-shadow: 3px 3px 0 var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .section-icon-box i {
+            width: 20px;
+            height: 20px;
+            stroke-width: 2.5;
+        }
+
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        /* ===== ATTRACTION CARDS ===== */
+        .attractions-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .attraction-card {
+            background: var(--card);
+            border: var(--border-w) solid var(--border);
+            box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--shadow);
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .attraction-card:active {
+            transform: translate(2px, 2px);
+            box-shadow: 3px 3px 0 var(--shadow);
+        }
+
+        .attraction-image-wrapper {
+            position: relative;
+            width: 100%;
+            height: 180px;
+            overflow: hidden;
+            border-bottom: var(--border-w) solid var(--border);
+        }
+
+        .attraction-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .attraction-rank {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: var(--warning);
+            color: #fff;
+            padding: 4px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            border: 2px solid var(--border);
+            box-shadow: 3px 3px 0 var(--shadow);
+        }
+
+        .attraction-info {
+            padding: 16px;
+        }
+
+        .attraction-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+
+        .attraction-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .attraction-meta {
+            display: flex;
+            gap: 16px;
+        }
+
+        .meta-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent-dark);
+        }
+
+        .meta-item i {
+            width: 14px;
+            height: 14px;
+            stroke-width: 2.5;
+        }
+
+        /* ===== TRANSPORT ===== */
+        .transport-card {
+            background: var(--card);
+            border: var(--border-w) solid var(--border);
+            box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--shadow);
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .transport-route {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px;
+            background: var(--sky-light);
+            border: 2px solid var(--border);
+            margin-bottom: 16px;
+        }
+
+        .route-point {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .route-point i {
+            width: 20px;
+            height: 20px;
+            stroke-width: 2.5;
+        }
+
+        .route-line {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            position: relative;
+        }
+
+        .route-line::before {
+            content: '';
+            flex: 1;
+            height: 3px;
+            background: var(--border);
+            border: 1px dashed var(--border);
+        }
+
+        .route-line::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            width: 0;
+            height: 0;
+            border-top: 6px solid transparent;
+            border-bottom: 6px solid transparent;
+            border-left: 8px solid var(--border);
+        }
+
+        .transport-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .transport-option {
+            display: flex;
+            align-items: center;
+            padding: 14px;
+            background: var(--bg);
+            border: 2px solid var(--border);
+            gap: 12px;
+        }
+
+        .option-icon-box {
+            width: 44px;
+            height: 44px;
+            border: 2px solid var(--border);
+            box-shadow: 3px 3px 0 var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .option-icon-box i {
+            width: 22px;
+            height: 22px;
+            stroke-width: 2.5;
+        }
+
+        .option-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .option-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 2px;
+        }
+
+        .option-details {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 2px;
+        }
+
+        .option-tips {
+            font-size: 11px;
+            color: var(--accent-dark);
+            font-weight: 600;
+        }
+
+        .option-badge {
+            background: var(--primary);
+            color: var(--text);
+            padding: 4px 10px;
+            font-size: 11px;
+            font-weight: 700;
+            border: 2px solid var(--border);
+            flex-shrink: 0;
+        }
+
+        /* ===== SCHEDULE ===== */
+        .schedule-card {
+            background: var(--card);
+            border: var(--border-w) solid var(--border);
+            box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--shadow);
+            padding: 16px;
+        }
+
+        .schedule-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .schedule-title i {
+            width: 20px;
+            height: 20px;
+            stroke-width: 2.5;
+        }
+
+        .schedule-timeline {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .timeline-item {
+            display: flex;
+            position: relative;
+        }
+
+        .timeline-marker {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-right: 14px;
+            padding-top: 4px;
+        }
+
+        .marker-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 2px solid var(--border);
+            flex-shrink: 0;
+            z-index: 1;
+        }
+
+        .marker-line {
+            width: 3px;
+            flex: 1;
+            background: var(--border);
+            margin: 4px 0;
+        }
+
+        .timeline-content {
+            flex: 1;
+            padding-bottom: 20px;
+        }
+
+        .timeline-day {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 10px;
+            padding: 6px 14px;
+            background: var(--primary);
+            border: 2px solid var(--border);
+            box-shadow: 3px 3px 0 var(--shadow);
+            display: inline-block;
+        }
+
+        .timeline-activities {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: flex-start;
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            gap: 8px;
+        }
+
+        .activity-time {
+            color: var(--accent-dark);
+            font-weight: 700;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 13px;
+            white-space: nowrap;
+            min-width: 48px;
+        }
+
+        .activity-text {
+            flex: 1;
+        }
+
+        /* ===== FOOD ===== */
+        .food-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .food-card {
+            background: var(--card);
+            border: var(--border-w) solid var(--border);
+            box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--shadow);
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .food-card:active {
+            transform: translate(2px, 2px);
+            box-shadow: 3px 3px 0 var(--shadow);
+        }
+
+        .food-icon-box {
+            width: 52px;
+            height: 52px;
+            background: var(--primary);
+            border: 2px solid var(--border);
+            box-shadow: 3px 3px 0 var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .food-icon-box i {
+            width: 26px;
+            height: 26px;
+            stroke-width: 2;
+            color: var(--text);
+        }
+
+        .food-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .food-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .food-desc {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+            line-height: 1.5;
+        }
+
+        .food-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .food-tag {
+            background: var(--tag-bg);
+            color: var(--tag-text);
+            padding: 3px 10px;
+            font-size: 11px;
+            font-weight: 700;
+            border: 1.5px solid var(--tag-text);
+        }
+
+        .food-price {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--warning);
+            flex-shrink: 0;
+        }
+
+        /* ===== TIPS ===== */
+        .tips-card {
+            background: var(--warning-bg);
+            border: var(--border-w) solid var(--border);
+            box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--shadow);
+            padding: 16px;
+            margin-bottom: 24px;
+        }
+
+        .tips-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .tips-icon-box {
+            width: 36px;
+            height: 36px;
+            background: var(--warning);
+            border: 2px solid var(--border);
+            box-shadow: 3px 3px 0 var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tips-icon-box i {
+            width: 18px;
+            height: 18px;
+            stroke-width: 2.5;
+            color: #fff;
+        }
+
+        .tips-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .tips-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .tip-item {
+            display: flex;
+            align-items: flex-start;
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            gap: 8px;
+        }
+
+        .tip-bullet {
+            width: 8px;
+            height: 8px;
+            background: var(--warning);
+            border: 1.5px solid var(--border);
+            flex-shrink: 0;
+            margin-top: 5px;
+        }
+
+        .tip-text {
+            flex: 1;
+        }
+
+        /* ===== SHARE ===== */
+        .share-section {
+            text-align: center;
+            padding: 24px 0;
+        }
+
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--primary);
+            color: var(--text);
+            border: var(--border-w) solid var(--border);
+            box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--shadow);
+            padding: 14px 36px;
+            font-size: 16px;
+            font-weight: 700;
+            font-family: 'Space Grotesk', sans-serif;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .share-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 3px 3px 0 var(--shadow);
+        }
+
+        .share-btn i {
+            width: 20px;
+            height: 20px;
+            stroke-width: 2.5;
+        }
+
+        .share-hint {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 10px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            text-align: center;
+            padding: 24px 16px 32px;
+            border-top: var(--border-w) solid var(--border);
+            background: var(--card);
+        }
+
+        .footer-text {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .footer-subtext {
+            display: block;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(26, 26, 46, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s ease;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: var(--card);
+            border: var(--border-w) solid var(--border);
+            box-shadow: 8px 8px 0 var(--shadow);
+            padding: 24px;
+            max-width: 340px;
+            width: 100%;
+            transform: scale(0.9);
+            transition: transform 0.2s ease;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 12px;
+        }
+
+        .modal-body {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 20px;
+            white-space: pre-line;
+        }
+
+        .modal-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            color: var(--text);
+            border: var(--border-w) solid var(--border);
+            box-shadow: 4px 4px 0 var(--shadow);
+            font-size: 15px;
+            font-weight: 700;
+            font-family: 'Space Grotesk', sans-serif;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .modal-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 var(--shadow);
+        }
+
+        /* ===== TOAST ===== */
+        .toast {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            background: var(--text);
+            color: #fff;
+            padding: 14px 24px;
+            border: var(--border-w) solid var(--border);
+            box-shadow: 6px 6px 0 var(--shadow);
+            font-size: 14px;
+            font-weight: 600;
+            z-index: 1001;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s ease;
+            text-align: center;
+            max-width: 80%;
+        }
+
+        .toast.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-in {
+            animation: fadeInUp 0.4s ease-out both;
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 375px) {
+            .banner-title {
+                font-size: 34px;
+            }
+            .section-title {
+                font-size: 20px;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .content-wrapper {
+                padding: 32px 24px 40px;
+            }
+            .attractions-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 16px;
+            }
+            .attraction-image-wrapper {
+                height: 140px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header-banner">
+            <div class="banner-clouds">
+                <div class="cloud cloud-1"></div>
+                <div class="cloud cloud-2"></div>
+                <div class="cloud cloud-3"></div>
+            </div>
+            <div class="banner-content">
+                <div class="banner-badge">
+                    <i data-lucide="compass" style="width:14px;height:14px;stroke-width:2.5"></i>
+                    城市打工人出逃计划
+                </div>
+                <div class="banner-title">千岛湖<span class="highlight">两日游</span></div>
+                <div class="banner-subtitle">山水之间，诗意栖居</div>
+                <div class="banner-tags">
+                    <span class="banner-tag">
+                        <i data-lucide="trees" style="width:12px;height:12px;stroke-width:2.5"></i>
+                        自然风光
+                    </span>
+                    <span class="banner-tag">
+                        <i data-lucide="car" style="width:12px;height:12px;stroke-width:2.5"></i>
+                        自驾推荐
+                    </span>
+                    <span class="banner-tag">
+                        <i data-lucide="utensils" style="width:12px;height:12px;stroke-width:2.5"></i>
+                        美食之旅
+                    </span>
+                </div>
+            </div>
+            <div class="banner-wave">
+                <svg viewBox="0 0 750 40" preserveAspectRatio="none">
+                    <path d="M0,20 C125,40 250,0 375,20 C500,40 625,0 750,20 L750,40 L0,40 Z" fill="#F8FFF0"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="content-wrapper">
+            <!-- ATTRACTIONS -->
+            <div class="section animate-in delay-1">
+                <div class="section-header">
+                    <div class="section-icon-box">
+                        <i data-lucide="map-pin"></i>
+                    </div>
+                    <div class="section-title">主要景点</div>
+                </div>
+                <div class="attractions-grid" id="attractionsGrid"></div>
+            </div>
+
+            <!-- TRANSPORT & SCHEDULE -->
+            <div class="section animate-in delay-2">
+                <div class="section-header">
+                    <div class="section-icon-box">
+                        <i data-lucide="route"></i>
+                    </div>
+                    <div class="section-title">出行安排</div>
+                </div>
+
+                <div class="transport-card">
+                    <div class="transport-route">
+                        <div class="route-point">
+                            <i data-lucide="map-pin"></i>
+                            上海
+                        </div>
+                        <div class="route-line"></div>
+                        <div class="route-point">
+                            <i data-lucide="navigation"></i>
+                            千岛湖
+                        </div>
+                    </div>
+                    <div class="transport-options" id="transportOptions"></div>
+                </div>
+
+                <div class="schedule-card">
+                    <div class="schedule-title">
+                        <i data-lucide="calendar"></i>
+                        行程安排
+                    </div>
+                    <div class="schedule-timeline" id="scheduleTimeline"></div>
+                </div>
+            </div>
+
+            <!-- FOOD -->
+            <div class="section animate-in delay-3">
+                <div class="section-header">
+                    <div class="section-icon-box">
+                        <i data-lucide="utensils"></i>
+                    </div>
+                    <div class="section-title">美食推荐</div>
+                </div>
+                <div class="food-grid" id="foodGrid"></div>
+            </div>
+
+            <!-- TIPS -->
+            <div class="tips-card animate-in delay-4">
+                <div class="tips-header">
+                    <div class="tips-icon-box">
+                        <i data-lucide="lightbulb"></i>
+                    </div>
+                    <div class="tips-title">旅行小贴士</div>
+                </div>
+                <div class="tips-list" id="tipsList"></div>
+            </div>
+
+            <!-- SHARE -->
+            <div class="share-section animate-in delay-4">
+                <button class="share-btn" id="shareBtn">
+                    <i data-lucide="share-2"></i>
+                    分享给好友
+                </button>
+                <div class="share-hint">分享到微信群，与朋友一起规划旅行</div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            <span class="footer-text">千岛湖两日游攻略 2024</span>
+            <span class="footer-subtext">愿你的旅途充满美好回忆</span>
+        </div>
+    </div>
+
+    <!-- MODAL -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal-content">
+            <div class="modal-title" id="modalTitle"></div>
+            <div class="modal-body" id="modalBody"></div>
+            <button class="modal-btn" id="modalBtn">知道了</button>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        (function() {
+            var attractions = [
+                {
+                    id: 1,
+                    name: '千岛湖中心湖区',
+                    description: '千岛湖的核心景区，包含梅峰观岛、龙山岛、锁岛等主要景点，可乘船游览，欣赏千岛湖的壮美景色。',
+                    image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800',
+                    duration: '4-5小时',
+                    price: '门票+船票 150元起',
+                    rank: 1
+                },
+                {
+                    id: 2,
+                    name: '梅峰观岛',
+                    description: '千岛湖最高观景点，登顶可俯瞰300余座岛屿，是观赏千岛湖全景的最佳位置。',
+                    image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800',
+                    duration: '1-2小时',
+                    price: '包含在中心湖区门票内',
+                    rank: 2
+                },
+                {
+                    id: 3,
+                    name: '千岛湖大桥',
+                    description: '横跨千岛湖的标志性建筑，是观赏湖景和拍摄日落的绝佳地点，夜晚灯光璀璨。',
+                    image: 'https://images.unsplash.com/photo-1433086966358-54859d0ed716?w=800',
+                    duration: '30分钟-1小时',
+                    price: '免费',
+                    rank: 3
+                },
+                {
+                    id: 4,
+                    name: '森林氧吧',
+                    description: '拥有华东地区最大的原始森林，负氧离子含量极高，是徒步、吸氧、亲近自然的理想去处。',
+                    image: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800',
+                    duration: '2-3小时',
+                    price: '门票 60元',
+                    rank: 4
+                }
+            ];
+
+            var transportOptions = [
+                {
+                    id: 1,
+                    icon: 'car',
+                    title: '自驾',
+                    details: '上海 → 千岛湖 约300公里',
+                    tips: '沪昆高速 → 杭新景高速，约3.5-4小时',
+                    badge: '推荐',
+                    color: '#B8D92E'
+                },
+                {
+                    id: 2,
+                    icon: 'bus',
+                    title: '大巴',
+                    details: '上海南站 → 千岛湖汽车站',
+                    tips: '每天多班次，约4.5小时，票价120元',
+                    badge: '经济',
+                    color: '#4ECDC4'
+                },
+                {
+                    id: 3,
+                    icon: 'train-front',
+                    title: '高铁+大巴',
+                    details: '上海虹桥 → 杭州东 → 千岛湖',
+                    tips: '高铁1小时+大巴2小时，灵活便捷',
+                    badge: '快捷',
+                    color: '#FF6B6B'
+                }
+            ];
+
+            var schedule = [
+                {
+                    id: 1,
+                    day: 'Day 1',
+                    activities: [
+                        { time: '07:00', content: '上海出发，自驾前往千岛湖' },
+                        { time: '11:00', content: '抵达千岛湖，入住酒店，享用午餐' },
+                        { time: '13:30', content: '游览千岛湖中心湖区（梅峰观岛、龙山岛等）' },
+                        { time: '18:00', content: '千岛湖大桥观赏日落' },
+                        { time: '19:00', content: '品尝当地特色晚餐，休息' }
+                    ]
+                },
+                {
+                    id: 2,
+                    day: 'Day 2',
+                    activities: [
+                        { time: '08:00', content: '酒店早餐，前往森林氧吧' },
+                        { time: '09:00', content: '森林氧吧徒步，呼吸新鲜空气' },
+                        { time: '12:00', content: '返回镇区，享用午餐' },
+                        { time: '14:00', content: '购买特产，自由活动' },
+                        { time: '16:00', content: '启程返回上海' },
+                        { time: '20:00', content: '抵达上海，结束愉快旅程' }
+                    ]
+                }
+            ];
+
+            var foods = [
+                {
+                    id: 1,
+                    icon: 'fish',
+                    name: '千岛湖有机鱼头',
+                    description: '千岛湖招牌美食，选用野生有机鱼，肉质鲜嫩，汤汁浓郁',
+                    tags: ['必吃', '当地特色'],
+                    price: '¥128起'
+                },
+                {
+                    id: 2,
+                    icon: 'shrimp',
+                    name: '白虾',
+                    description: '千岛湖野生白虾，清甜可口，营养丰富',
+                    tags: ['新鲜', '高蛋白'],
+                    price: '¥68起'
+                },
+                {
+                    id: 3,
+                    icon: 'leaf',
+                    name: '野菜',
+                    description: '当地时令野菜，清爽健康，品尝山野之味',
+                    tags: ['健康', '时令'],
+                    price: '¥28起'
+                },
+                {
+                    id: 4,
+                    icon: 'soup',
+                    name: '农家土鸡煲',
+                    description: '散养土鸡，肉质紧实，滋补养生',
+                    tags: ['滋补', '农家'],
+                    price: '¥98起'
+                },
+                {
+                    id: 5,
+                    icon: 'coffee',
+                    name: '千岛玉叶茶',
+                    description: '千岛湖特产绿茶，清香回甘，伴手礼首选',
+                    tags: ['特产', '伴手礼'],
+                    price: '¥50起'
+                }
+            ];
+
+            var tips = [
+                '最佳旅游季节：春季（3-5月）和秋季（9-11月），气候宜人',
+                '建议提前预订酒店和景区门票，旺季价格会有浮动',
+                '千岛湖水质优良，可直接饮用，建议自带水杯',
+                '自驾游客注意山路弯道较多，谨慎驾驶',
+                '景区内消费较高，可自带一些零食和水',
+                '记得带好防晒用品和驱蚊液'
+            ];
+
+            function renderAttractions() {
+                var grid = document.getElementById('attractionsGrid');
+                var html = '';
+                for (var i = 0; i < attractions.length; i++) {
+                    var item = attractions[i];
+                    html += '<div class="attraction-card" data-id="' + item.id + '">';
+                    html += '<div class="attraction-image-wrapper">';
+                    html += '<img class="attraction-image" src="' + item.image + '" alt="' + item.name + '" loading="lazy">';
+                    if (item.rank) {
+                        html += '<div class="attraction-rank">TOP ' + item.rank + '</div>';
+                    }
+                    html += '</div>';
+                    html += '<div class="attraction-info">';
+                    html += '<div class="attraction-name">' + item.name + '</div>';
+                    html += '<div class="attraction-desc">' + item.description + '</div>';
+                    html += '<div class="attraction-meta">';
+                    html += '<span class="meta-item"><i data-lucide="clock"></i> ' + item.duration + '</span>';
+                    html += '<span class="meta-item"><i data-lucide="wallet"></i> ' + item.price + '</span>';
+                    html += '</div></div></div>';
+                }
+                grid.innerHTML = html;
+
+                var cards = grid.querySelectorAll('.attraction-card');
+                for (var j = 0; j < cards.length; j++) {
+                    cards[j].addEventListener('click', function() {
+                        var id = parseInt(this.getAttribute('data-id'));
+                        var attraction = attractions.find(function(a) { return a.id === id; });
+                        if (attraction) {
+                            showModal(attraction.name, attraction.description + '\n\n游览时间：' + attraction.duration + '\n价格：' + attraction.price);
+                        }
+                    });
+                }
+            }
+
+            function renderTransport() {
+                var container = document.getElementById('transportOptions');
+                var html = '';
+                for (var i = 0; i < transportOptions.length; i++) {
+                    var item = transportOptions[i];
+                    html += '<div class="transport-option">';
+                    html += '<div class="option-icon-box" style="background:' + item.color + '">';
+                    html += '<i data-lucide="' + item.icon + '"></i>';
+                    html += '</div>';
+                    html += '<div class="option-content">';
+                    html += '<div class="option-title">' + item.title + '</div>';
+                    html += '<div class="option-details">' + item.details + '</div>';
+                    html += '<div class="option-tips">' + item.tips + '</div>';
+                    html += '</div>';
+                    html += '<div class="option-badge">' + item.badge + '</div>';
+                    html += '</div>';
+                }
+                container.innerHTML = html;
+            }
+
+            function renderSchedule() {
+                var container = document.getElementById('scheduleTimeline');
+                var html = '';
+                for (var i = 0; i < schedule.length; i++) {
+                    var day = schedule[i];
+                    html += '<div class="timeline-item">';
+                    html += '<div class="timeline-marker">';
+                    html += '<div class="marker-dot"></div>';
+                    if (i < schedule.length - 1) {
+                        html += '<div class="marker-line"></div>';
+                    }
+                    html += '</div>';
+                    html += '<div class="timeline-content">';
+                    html += '<div class="timeline-day">' + day.day + '</div>';
+                    html += '<div class="timeline-activities">';
+                    for (var j = 0; j < day.activities.length; j++) {
+                        var activity = day.activities[j];
+                        html += '<div class="activity-item">';
+                        html += '<span class="activity-time">' + activity.time + '</span>';
+                        html += '<span class="activity-text">' + activity.content + '</span>';
+                        html += '</div>';
+                    }
+                    html += '</div></div></div>';
+                }
+                container.innerHTML = html;
+            }
+
+            function renderFoods() {
+                var grid = document.getElementById('foodGrid');
+                var html = '';
+                for (var i = 0; i < foods.length; i++) {
+                    var item = foods[i];
+                    html += '<div class="food-card" data-id="' + item.id + '">';
+                    html += '<div class="food-icon-box">';
+                    html += '<i data-lucide="' + item.icon + '"></i>';
+                    html += '</div>';
+                    html += '<div class="food-info">';
+                    html += '<div class="food-name">' + item.name + '</div>';
+                    html += '<div class="food-desc">' + item.description + '</div>';
+                    html += '<div class="food-tags">';
+                    for (var j = 0; j < item.tags.length; j++) {
+                        html += '<span class="food-tag">' + item.tags[j] + '</span>';
+                    }
+                    html += '</div></div>';
+                    html += '<div class="food-price">' + item.price + '</div>';
+                    html += '</div>';
+                }
+                grid.innerHTML = html;
+
+                var cards = grid.querySelectorAll('.food-card');
+                for (var k = 0; k < cards.length; k++) {
+                    cards[k].addEventListener('click', function() {
+                        var id = parseInt(this.getAttribute('data-id'));
+                        var food = foods.find(function(f) { return f.id === id; });
+                        if (food) {
+                            showModal(food.name, food.description + '\n\n参考价格：' + food.price);
+                        }
+                    });
+                }
+            }
+
+            function renderTips() {
+                var container = document.getElementById('tipsList');
+                var html = '';
+                for (var i = 0; i < tips.length; i++) {
+                    html += '<div class="tip-item">';
+                    html += '<div class="tip-bullet"></div>';
+                    html += '<span class="tip-text">' + tips[i] + '</span>';
+                    html += '</div>';
+                }
+                container.innerHTML = html;
+            }
+
+            function showModal(title, content) {
+                var modal = document.getElementById('modal');
+                var modalTitle = document.getElementById('modalTitle');
+                var modalBody = document.getElementById('modalBody');
+                modalTitle.textContent = title;
+                modalBody.textContent = content;
+                modal.classList.add('active');
+            }
+
+            function hideModal() {
+                var modal = document.getElementById('modal');
+                modal.classList.remove('active');
+            }
+
+            function showToast(message, duration) {
+                var toast = document.getElementById('toast');
+                toast.textContent = message;
+                toast.classList.add('active');
+                setTimeout(function() {
+                    toast.classList.remove('active');
+                }, duration || 2000);
+            }
+
+            function initStorage() {
+                try {
+                    var logs = localStorage.getItem('logs');
+                    logs = logs ? JSON.parse(logs) : [];
+                    logs.unshift(Date.now());
+                    localStorage.setItem('logs', JSON.stringify(logs));
+                } catch (e) {
+                    console.log('Storage not available');
+                }
+            }
+
+            function initShare() {
+                var shareBtn = document.getElementById('shareBtn');
+                shareBtn.addEventListener('click', function() {
+                    var url = window.location.href;
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(url).then(function() {
+                            showToast('链接已复制，快去分享给朋友吧！');
+                        }).catch(function() {
+                            fallbackCopy(url);
+                        });
+                    } else {
+                        fallbackCopy(url);
+                    }
+                });
+            }
+
+            function fallbackCopy(text) {
+                var textarea = document.createElement('textarea');
+                textarea.value = text;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('链接已复制，快去分享给朋友吧！');
+                } catch (e) {
+                    showToast('请手动复制链接分享');
+                }
+                document.body.removeChild(textarea);
+            }
+
+            function init() {
+                console.log('千岛湖两日游攻略页面加载完成');
+                initStorage();
+                renderAttractions();
+                renderTransport();
+                renderSchedule();
+                renderFoods();
+                renderTips();
+                initShare();
+
+                if (typeof lucide !== 'undefined') {
+                    lucide.createIcons();
+                }
+
+                document.getElementById('modalBtn').addEventListener('click', hideModal);
+                document.getElementById('modal').addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        hideModal();
+                    }
+                });
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+        })();
+    </script>
+</body>
+</html>

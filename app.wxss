@@ -1,0 +1,12 @@
+@import './styles/common.wxss';
+
+page {
+  background: linear-gradient(180deg, #e8f4f8 0%, #ffffff 100%);
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+.container {
+  padding: 0;
+  box-sizing: border-box;
+}

@@ -1,0 +1,153 @@
+<view class="container">
+  <view class="header-banner">
+    <view class="banner-bg"></view>
+    <view class="banner-content">
+      <view class="banner-title animate-fade-in-up">千岛湖两日游</view>
+      <view class="banner-subtitle animate-fade-in-up animate-delay-1">山水之间，诗意栖居</view>
+      <view class="banner-tags animate-fade-in-up animate-delay-2">
+        <text class="banner-tag">🌿 自然风光</text>
+        <text class="banner-tag">🚗 自驾推荐</text>
+        <text class="banner-tag">🍜 美食之旅</text>
+      </view>
+    </view>
+    <view class="wave-decoration">
+      <view class="wave wave1"></view>
+      <view class="wave wave2"></view>
+    </view>
+  </view>
+
+  <view class="content-wrapper">
+    <view class="section animate-fade-in-up animate-delay-2">
+      <view class="section-header">
+        <view class="section-icon">🏝️</view>
+        <view class="section-title">主要景点</view>
+      </view>
+      
+      <view class="attractions-grid">
+        <view class="attraction-card" wx:for="{{attractions}}" wx:key="id" bindtap="onAttractionTap" data-item="{{item}}">
+          <view class="attraction-image-wrapper">
+            <image class="attraction-image" src="{{item.image}}" mode="aspectFill"></image>
+            <view class="attraction-rank" wx:if="{{item.rank}}">TOP {{item.rank}}</view>
+          </view>
+          <view class="attraction-info">
+            <view class="attraction-name">{{item.name}}</view>
+            <view class="attraction-desc">{{item.description}}</view>
+            <view class="attraction-meta">
+              <text class="meta-item">⏱️ {{item.duration}}</text>
+              <text class="meta-item">💰 {{item.price}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section animate-fade-in-up animate-delay-3">
+      <view class="section-header">
+        <view class="section-icon">🚗</view>
+        <view class="section-title">出行安排</view>
+      </view>
+      
+      <view class="transport-card">
+        <view class="transport-header">
+          <view class="transport-route">
+            <view class="route-point start">
+              <text class="point-icon">📍</text>
+              <text class="point-name">上海</text>
+            </view>
+            <view class="route-line">
+              <view class="line-dot"></view>
+              <view class="line-bar"></view>
+              <view class="line-dot"></view>
+            </view>
+            <view class="route-point end">
+              <text class="point-icon">🎯</text>
+              <text class="point-name">千岛湖</text>
+            </view>
+          </view>
+        </view>
+        
+        <view class="transport-options">
+          <view class="transport-option" wx:for="{{transportOptions}}" wx:key="id">
+            <view class="option-icon-wrapper" style="background: {{item.color}};">
+              <text class="option-icon">{{item.icon}}</text>
+            </view>
+            <view class="option-content">
+              <view class="option-title">{{item.title}}</view>
+              <view class="option-details">{{item.details}}</view>
+              <view class="option-tips">{{item.tips}}</view>
+            </view>
+            <view class="option-badge">{{item.badge}}</view>
+          </view>
+        </view>
+      </view>
+
+      <view class="schedule-card">
+        <view class="schedule-title">📅 行程安排</view>
+        <view class="schedule-timeline">
+          <view class="timeline-item" wx:for="{{schedule}}" wx:key="id">
+            <view class="timeline-marker">
+              <view class="marker-dot"></view>
+              <view class="marker-line" wx:if="{{index < schedule.length - 1}}"></view>
+            </view>
+            <view class="timeline-content">
+              <view class="timeline-day">{{item.day}}</view>
+              <view class="timeline-activities">
+                <view class="activity-item" wx:for="{{item.activities}}" wx:for-item="activity" wx:key="time">
+                  <text class="activity-time">{{activity.time}}</text>
+                  <text class="activity-text">{{activity.content}}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section animate-fade-in-up animate-delay-4">
+      <view class="section-header">
+        <view class="section-icon">🍜</view>
+        <view class="section-title">美食推荐</view>
+      </view>
+      
+      <view class="food-grid">
+        <view class="food-card" wx:for="{{foods}}" wx:key="id" bindtap="onFoodTap" data-item="{{item}}">
+          <view class="food-emoji">{{item.emoji}}</view>
+          <view class="food-info">
+            <view class="food-name">{{item.name}}</view>
+            <view class="food-desc">{{item.description}}</view>
+            <view class="food-tags">
+              <text class="food-tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+            </view>
+          </view>
+          <view class="food-price">{{item.price}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="tips-card">
+      <view class="tips-header">
+        <text class="tips-icon">💡</text>
+        <text class="tips-title">旅行小贴士</text>
+      </view>
+      <view class="tips-list">
+        <view class="tip-item" wx:for="{{tips}}" wx:key="*this">
+          <text class="tip-bullet">•</text>
+          <text class="tip-text">{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="share-section">
+      <button class="share-btn" open-type="share">
+        <text class="share-icon">📤</text>
+        <text class="share-text">分享给好友</text>
+      </button>
+      <view class="share-hint">分享到微信群，与朋友一起规划旅行</view>
+    </view>
+  </view>
+
+  <view class="footer">
+    <text class="footer-text">千岛湖两日游攻略 © 2024</text>
+    <text class="footer-subtext">愿你的旅途充满美好回忆 ✨</text>
+  </view>
+</view>
